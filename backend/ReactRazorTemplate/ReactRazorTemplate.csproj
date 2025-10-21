@@ -4,6 +4,19 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <FrontendRoot>../../frontend/</FrontendRoot>
   </PropertyGroup>
 
+  <Target Name="BuildFrontend" AfterTargets="Build">
+    <Exec WorkingDirectory="$(FrontendRoot)" Command="npm install" />
+    <Exec WorkingDirectory="$(FrontendRoot)" Command="npm run build" />
+  </Target>
+
+  <Target Name="CleanFrontend" AfterTargets="Clean">
+    <RemoveDir Directories="$(FrontendRoot)dist" />
+  </Target>
+
+  <Target Name="CleanWWWRoot" AfterTargets="Clean">
+    <RemoveDir Directories="wwwroot" />
+  </Target>
 </Project>
