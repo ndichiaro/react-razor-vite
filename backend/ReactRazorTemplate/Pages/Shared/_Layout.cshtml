@@ -15,10 +15,17 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <title>@ViewData["Title"] - ReactRazorTemplate</title>
 
-      <link rel="stylesheet" href="@staticContent?.Style" asp-append-version="true" />
+      @if (staticContent?.Style is not null)
+      {
+          <link rel="stylesheet" href="@staticContent.Style" asp-append-version="true" />
+      }
   </head>
   <body>
       <div id="root"></div>
-      <script src="@staticContent?.Script"></script>
+      @RenderBody()
+      @if (staticContent?.Script is not null)
+      {
+          <script src="@staticContent.Script"></script>
+      }
   </body>
 </html>

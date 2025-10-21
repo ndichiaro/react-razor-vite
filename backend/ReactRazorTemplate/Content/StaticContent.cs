@@ -1,3 +1,3 @@
 namespace ReactRazorTemplate.Content;
 
-public record StaticContent(string Script, string Style);
+public record StaticContent(string? Script, string? Style);

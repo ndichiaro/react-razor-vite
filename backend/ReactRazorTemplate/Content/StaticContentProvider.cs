@@ -23,11 +23,18 @@ public static class StaticContentProvider
     /// <summary>
     /// Gets the static file path from the web root based on the provided parameters.
     /// </summary>
-    private static string GetStaticFileFromWebRoot(string rootPath, string assetPath, string name, string extension)
+    private static string? GetStaticFileFromWebRoot(string rootPath, string assetPath, string name, string extension)
     {
         var contentPath = Path.Combine(rootPath, assetPath);
+        
+        if (!Directory.Exists(contentPath))
+            return null;
+            
         var files = Directory.GetFiles(contentPath);
-
-        return files.Select(f => f[rootPath.Length..]).Single(f => f.EndsWith($".{extension}") && f.Contains(name));
+        
+        var matchingFile = files.Select(f => f[rootPath.Length..])
+            .SingleOrDefault(f => f.EndsWith($".{extension}") && f.Contains(name));
+            
+        return matchingFile;
     }
 }
