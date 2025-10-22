@@ -1,11 +1,12 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Text.Json;
 
 namespace ReactRazorTemplate.Content;
 
 /// <summary>
 /// Provides methods to retrieve static content paths for scripts and styles.
 /// </summary>
-public static class StaticContentProvider
+public static partial class StaticContentProvider
 {
     /// <summary>
     /// Retrieves the static content (script and style paths) for the given PageModel.
@@ -13,28 +14,45 @@ public static class StaticContentProvider
     public static StaticContent GetStaticContent(this PageModel pageModel)
     {
         var hostingEnvironment = pageModel.HttpContext.RequestServices.GetRequiredService<IWebHostEnvironment>();
-
-        var script = GetStaticFileFromWebRoot(hostingEnvironment.WebRootPath, "assets", "index", "js");
-        var style = GetStaticFileFromWebRoot(hostingEnvironment.WebRootPath, "assets", "index", "css");
+        
+        var (script, style) = GetStaticContentFromManifest(hostingEnvironment.WebRootPath);
 
         return new StaticContent(script, style);
     }
     
     /// <summary>
-    /// Gets the static file path from the web root based on the provided parameters.
+    /// Gets the static file paths from the Vite manifest.json file.
     /// </summary>
-    private static string? GetStaticFileFromWebRoot(string rootPath, string assetPath, string name, string extension)
+    private static (string? script, string? style) GetStaticContentFromManifest(string rootPath)
     {
-        var contentPath = Path.Combine(rootPath, assetPath);
+        var manifestPath = Path.Combine(rootPath, ".vite", "manifest.json");
         
-        if (!Directory.Exists(contentPath))
-            return null;
+        if (!File.Exists(manifestPath))
+            return (null, null);
             
-        var files = Directory.GetFiles(contentPath);
-        
-        var matchingFile = files.Select(f => f[rootPath.Length..])
-            .SingleOrDefault(f => f.EndsWith($".{extension}") && f.Contains(name));
+        try
+        {
+            var manifestContent = File.ReadAllText(manifestPath);
+            var manifest = JsonSerializer.Deserialize<Dictionary<string, ViteManifestEntry>>(manifestContent);
             
-        return matchingFile;
+            if (manifest == null)
+                return (null, null);
+                
+            // Find the main entry point
+            var mainEntry = manifest.Values.FirstOrDefault(entry => entry.IsEntry == true);
+            
+            if (mainEntry == null)
+                return (null, null);
+                
+            var script = $"/{mainEntry.File}";
+            var style = mainEntry.Css?.FirstOrDefault();
+            var styleUrl = style != null ? $"/{style}" : null;
+            
+            return (script, styleUrl);
+        }
+        catch
+        {
+            return (null, null);
+        }
     }
 }
