@@ -1,16 +1,12 @@
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace ReactRazorTemplate.Pages;
 
-public class IndexModel : PageModel
+public class IndexModel(IWebHostEnvironment environment) : PageModel
 {
-    private readonly ILogger<IndexModel> _logger;
+    private readonly IWebHostEnvironment _environment = environment;
 
-    public IndexModel(ILogger<IndexModel> logger)
-    {
-        _logger = logger;
-    }
+    public bool IsDevelopment => _environment.IsDevelopment();
 
     public void OnGet()
     {

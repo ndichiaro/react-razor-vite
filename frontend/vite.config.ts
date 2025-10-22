@@ -10,5 +10,17 @@ export default defineConfig({
     rollupOptions: {
       input: '/src/main.tsx'
     }
-  }
+  },
+  server: {
+    port: 5173,
+    strictPort: true,
+    proxy: {
+      '/api': {
+        target: 'https://localhost:7057',
+        changeOrigin: true,
+        secure: false,
+      },
+      // Additional proxy rules can be added here as needed
+    },
+  },
 })

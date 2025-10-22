@@ -7,9 +7,13 @@
     <FrontendRoot>../../frontend/</FrontendRoot>
   </PropertyGroup>
 
-  <Target Name="BuildFrontend" AfterTargets="Build">
+  <Target Name="BuildFrontend" AfterTargets="Build" Condition=" '$(Configuration)' == 'Release' ">
     <Exec WorkingDirectory="$(FrontendRoot)" Command="npm install" />
     <Exec WorkingDirectory="$(FrontendRoot)" Command="npm run build" />
+  </Target>
+
+  <Target Name="CreateWWWRoot" AfterTargets="BuildFrontend" Condition=" '$(Configuration)' == 'Debug' ">
+    <MakeDir Directories="wwwroot" />
   </Target>
 
   <Target Name="CleanFrontend" AfterTargets="Clean">
