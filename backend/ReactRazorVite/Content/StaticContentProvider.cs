@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Text.Json;
 
-namespace ReactRazorTemplate.Content;
+namespace ReactRazorVite.Content;
 
 /// <summary>
 /// Provides methods to retrieve static content paths for scripts and styles.

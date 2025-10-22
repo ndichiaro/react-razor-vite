@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace ReactRazorTemplate.Pages.Error
+namespace ReactRazorVite.Pages.Privacy
 {
     public class IndexModel : PageModel
     {

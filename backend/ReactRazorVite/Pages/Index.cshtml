@@ -1,0 +1,496 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+@if (Model.IsDevelopment)
+{
+<div class="vite-debug-container">
+    <div class="debug-header">
+        <h2>🚀 React + Vite Development Setup</h2>
+        <p class="debug-subtitle">Development tools and proxy configuration</p>
+    </div>
+
+    <div class="debug-grid">
+        <div class="debug-card">
+            <h3>🔧 Vite Dev Server</h3>
+            <div class="debug-content">
+                <p><strong>Status:</strong> <span id="vite-status" class="status-unknown">Checking...</span></p>
+                <p><strong>URL:</strong> <a href="http://localhost:5173" target="_blank" rel="noopener noreferrer">http://localhost:5173</a></p>
+                <p><strong>Port:</strong> 5173</p>
+                
+                <div class="command-section">
+                    <h4>Start Vite Dev Server:</h4>
+                    <code class="command-box">cd frontend && npm run dev</code>
+                    <button onclick="copyToClipboard('cd frontend && npm run dev')" class="copy-btn">📋 Copy</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="debug-card">
+            <h3>🔄 Proxy Configuration</h3>
+            <div class="debug-content">
+                <div class="proxy-rule">
+                    <p><strong>Rule:</strong> <code>/api/*</code></p>
+                    <p><strong>Target:</strong> <code>https://localhost:7057</code></p>
+                    <p><strong>Status:</strong> <span class="status-active">Active</span></p>
+                    <small>All requests starting with <code>/api</code> are proxied to this ASP.NET Core backend</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="debug-card">
+            <h3>📚 Adding New Proxy Rules</h3>
+            <div class="debug-content">
+                <p>Edit <code>frontend/vite.config.ts</code> to add new proxy rules:</p>
+                <pre class="code-example">server: {
+  proxy: {
+    '/api': {
+      target: 'https://localhost:7057',
+      changeOrigin: true,
+      secure: false,
+    },
+    // Add new rules here:
+    '/uploads': {
+      target: 'https://localhost:7057',
+      changeOrigin: true,
+      secure: false,
+    },
+    '/auth': 'https://localhost:7057'
+  }
+}</pre>
+            </div>
+        </div>
+
+        <div class="debug-card">
+            <h3>🛠 Common Commands</h3>
+            <div class="debug-content">
+                <div class="command-list">
+                    <div class="command-item">
+                        <strong>Install dependencies:</strong>
+                        <code class="command-box">cd frontend && npm install</code>
+                        <button onclick="copyToClipboard('cd frontend && npm install')" class="copy-btn">📋</button>
+                    </div>
+                    <div class="command-item">
+                        <strong>Start dev server:</strong>
+                        <code class="command-box">cd frontend && npm run dev</code>
+                        <button onclick="copyToClipboard('cd frontend && npm run dev')" class="copy-btn">📋</button>
+                    </div>
+                    <div class="command-item">
+                        <strong>Build for production:</strong>
+                        <code class="command-box">cd frontend && npm run build</code>
+                        <button onclick="copyToClipboard('cd frontend && npm run build')" class="copy-btn">📋</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="debug-card">
+            <h3>⚠️ Troubleshooting</h3>
+            <div class="debug-content">
+                <ul class="troubleshooting-list">
+                    <li><strong>CORS errors:</strong> Ensure <code>changeOrigin: true</code> in proxy config</li>
+                    <li><strong>SSL errors:</strong> Set <code>secure: false</code> for self-signed certificates</li>
+                    <li><strong>Port conflicts:</strong> Change port in vite.config.ts if 5173 is occupied</li>
+                    <li><strong>Vite not starting:</strong> Run <code>npm install</code> in frontend directory first</li>
+                </ul>
+                
+                <div class="links-section">
+                    <h4>Useful Links:</h4>
+                    <ul>
+                        <li><a href="https://vitejs.dev/config/server-options.html#server-proxy" target="_blank">Vite Proxy Documentation</a></li>
+                        <li><a href="https://vitejs.dev/guide/env-and-mode.html" target="_blank">Environment Variables</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="debug-card full-width">
+            <h3>🎯 Development Workflow</h3>
+            <div class="debug-content">
+                <div class="workflow-steps">
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <div class="step-content">
+                            <h4>Start ASP.NET Core Backend</h4>
+                            <p>This server is already running on <code>https://localhost:7057</code></p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <div class="step-content">
+                            <h4>Start Vite Dev Server</h4>
+                            <p>Run <code>cd frontend && npm run dev</code> to start the React development server</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <div class="step-content">
+                            <h4>Access Application</h4>
+                            <p>Visit <a href="http://localhost:5173" target="_blank">http://localhost:5173</a> for hot-reload development</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.vite-debug-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.debug-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, #646cff 0%, #747bff 100%);
+    color: white;
+    border-radius: 12px;
+}
+
+.debug-header h2 {
+    margin: 0 0 0.5rem 0;
+    font-size: 2rem;
+}
+
+.debug-subtitle {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 1.1rem;
+}
+
+.debug-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.debug-card {
+    background: white;
+    border: 1px solid #e1e5e9;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.debug-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.debug-card.full-width {
+    grid-column: 1 / -1;
+}
+
+.debug-card h3 {
+    margin: 0 0 1rem 0;
+    color: #2c3e50;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.debug-content p {
+    margin: 0.5rem 0;
+    color: #555;
+}
+
+.debug-content strong {
+    color: #2c3e50;
+}
+
+#vite-status {
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.875rem;
+}
+
+.status-unknown {
+    background: #f39c12;
+    color: white;
+}
+
+.status-running {
+    background: #27ae60;
+    color: white;
+}
+
+.status-stopped {
+    background: #e74c3c;
+    color: white;
+}
+
+.status-active {
+    background: #27ae60;
+    color: white;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.875rem;
+}
+
+.proxy-rule {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid #646cff;
+    margin: 1rem 0;
+}
+
+.proxy-rule small {
+    color: #666;
+    font-style: italic;
+}
+
+.command-section {
+    margin: 1rem 0;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.command-section h4 {
+    margin: 0 0 0.5rem 0;
+    color: #2c3e50;
+}
+
+.command-box {
+    background: #2d3748;
+    color: #e2e8f0;
+    padding: 0.75rem;
+    border-radius: 6px;
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 0.875rem;
+    display: inline-block;
+    margin-right: 0.5rem;
+    min-width: 250px;
+}
+
+.copy-btn {
+    background: #646cff;
+    color: white;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: background 0.2s ease;
+}
+
+.copy-btn:hover {
+    background: #5a63f0;
+}
+
+.code-example {
+    background: #2d3748;
+    color: #e2e8f0;
+    padding: 1rem;
+    border-radius: 6px;
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 0.875rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    white-space: pre;
+}
+
+.command-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.command-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.command-item strong {
+    min-width: 150px;
+}
+
+.troubleshooting-list {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.troubleshooting-list li {
+    margin: 0.5rem 0;
+    color: #555;
+}
+
+.links-section {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+.links-section h4 {
+    margin: 0 0 0.5rem 0;
+    color: #2c3e50;
+}
+
+.links-section ul {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.links-section a {
+    color: #646cff;
+    text-decoration: none;
+}
+
+.links-section a:hover {
+    text-decoration: underline;
+}
+
+.workflow-steps {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    flex: 1;
+}
+
+.step-number {
+    background: #646cff;
+    color: white;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.step-content h4 {
+    margin: 0 0 0.5rem 0;
+    color: #2c3e50;
+}
+
+.step-content p {
+    margin: 0;
+    color: #555;
+    font-size: 0.875rem;
+}
+
+@@media (max-width: 768px) {
+    .debug-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .workflow-steps {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .command-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .command-item strong {
+        min-width: auto;
+    }
+}
+
+code {
+    background: #f1f5f9;
+    color: #e53e3e;
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 0.875rem;
+}
+</style>
+
+<script>
+// Check if Vite dev server is running
+async function checkViteStatus() {
+    try {
+        const response = await fetch('http://localhost:5173', { mode: 'no-cors' });
+        document.getElementById('vite-status').textContent = 'Running';
+        document.getElementById('vite-status').className = 'status-running';
+    } catch (error) {
+        document.getElementById('vite-status').textContent = 'Not Running';
+        document.getElementById('vite-status').className = 'status-stopped';
+    }
+}
+
+// Copy command to clipboard
+function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(function() {
+        // Show temporary feedback
+        event.target.textContent = '✅ Copied!';
+        setTimeout(() => {
+            event.target.textContent = '📋 Copy';
+        }, 2000);
+    }, function(err) {
+        console.error('Could not copy text: ', err);
+    });
+}
+
+// Check Vite status when page loads
+document.addEventListener('DOMContentLoaded', checkViteStatus);
+
+// Check status every 30 seconds
+setInterval(checkViteStatus, 30000);
+</script>
+}
+else
+{
+    <div class="non-debug-container">
+        <div class="welcome-message">
+            <h1>Welcome to React + ASP.NET Core</h1>
+            <p>This application is running in production mode.</p>
+            <p>For development tools and debugging information, run the application in Development environment.</p>
+        </div>
+    </div>
+    
+    <style>
+    .non-debug-container {
+        max-width: 800px;
+        margin: 4rem auto;
+        padding: 2rem;
+        text-align: center;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    }
+    
+    .welcome-message {
+        background: white;
+        border: 1px solid #e1e5e9;
+        border-radius: 12px;
+        padding: 3rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .welcome-message h1 {
+        color: #2c3e50;
+        margin-bottom: 1rem;
+    }
+    
+    .welcome-message p {
+        color: #555;
+        margin: 0.5rem 0;
+        font-size: 1.1rem;
+    }
+    </style>
+}
+

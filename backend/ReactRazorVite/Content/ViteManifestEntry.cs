@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace ReactRazorTemplate.Content;
+namespace ReactRazorVite.Content;
 
 public static partial class StaticContentProvider
 {

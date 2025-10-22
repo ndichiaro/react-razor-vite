@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const wwwrootPath = join(__dirname, "..", "backend", "ReactRazorTemplate", "wwwroot");
+const wwwrootPath = join(__dirname, "..", "backend", "ReactRazorVite", "wwwroot");
 const distPath = join(__dirname, "dist");
 const indexHtmlPath = join(wwwrootPath, "index.html");
 
