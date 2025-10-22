@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Nick DiChiaro",
+  "classifications": [
+    "Web",
+    "React",
+    "Razor",
+    "Vite"
+  ],
+  "identity": "DiChiaro.ReactRazorVite.FullStack.CSharp",
+  "name": "React Razor Vite",
+  "shortName": "reactrazorvite",
+  "sourceName": "ReactRazorVite",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "C#",
+    "type": "project",
+    "platform": "ASP.NET Core"
+  },
+  "symbols": {
+    "kebab_name": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "kebabCase",
+      "replaces": "{{kebab_name}}"
+    }
+  },
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "exclude": [
+            "README.md",
+            ".git/**",
+            ".github/**",
+            "docs/**",
+            ".vscode/settings.json",
+            ".vscode/extensions.json", 
+            "LICENSE",
+            ".template.config/**"
+          ]
+        }
+      ]
+    }
+  ]
+}
